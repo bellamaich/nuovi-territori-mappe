@@ -42,7 +42,7 @@ var mappe = {
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19}),
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19})
   ]),
-  'Chiara': L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {maxZoom: 19, attribution: '© OpenStreetMap © CARTO'})
+  'Stradale 2': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Mappa © Esri'})
 };
 var scelta = 'Stradale';
 try { var salvata = localStorage.getItem('tipoMappa'); if (salvata && mappe[salvata]) scelta = salvata; } catch (e) {}

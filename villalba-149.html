@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuovo territorio 149 — VILLALBA</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#00796b}
+#header{background:#00796b;color:white;padding:12px 16px;display:flex;align-items:center;gap:10px}
+#header h1{font-size:18px;font-weight:700;letter-spacing:1px}
+#header p{font-size:12px;opacity:0.8;margin-top:2px}
+#map{height:calc(100vh - 66px);width:100%}
+#nav-btn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#00897b;color:white;border:none;border-radius:50px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+</style>
+</head>
+<body>
+<div id="header">
+  <div>
+    <h1>🗺️ VILLALBA 149</h1>
+    <p>Nuovo territorio n. 149 — VILLALBA</p>
+  </div>
+</div>
+<div id="map"></div>
+<button id="nav-btn" onclick="navigaVerso()">🧭 Naviga verso questo territorio</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var centro = [41.961298, 12.731922];
+var map = L.map('map').setView(centro, 17);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap'
+}).addTo(map);
+
+var parti = [{"tipo":"line","coords":[[41.959155,12.731569],[41.959774,12.731515],[41.960616,12.731494],[41.961477,12.731403],[41.961493,12.731515],[41.961326,12.731623],[41.961178,12.731794],[41.96101,12.732073],[41.960903,12.732331],[41.960795,12.732395],[41.960711,12.732422],[41.960588,12.732417],[41.960516,12.732384],[41.960408,12.732272],[41.960364,12.732309],[41.960516,12.732449],[41.960731,12.732497],[41.960899,12.732411],[41.960958,12.73261],[41.96127,12.732932],[41.961298,12.732878],[41.960998,12.732567],[41.960963,12.73247],[41.960947,12.732358],[41.961046,12.732095],[41.96125,12.731794],[41.961377,12.731644],[41.961517,12.73158],[41.961605,12.731537],[41.961748,12.731521],[41.961916,12.731553],[41.962087,12.731623],[41.962211,12.731719],[41.962319,12.731827],[41.962526,12.731923],[41.962522,12.731837],[41.962347,12.731773],[41.962191,12.731644],[41.962012,12.731521],[41.961868,12.731473],[41.961692,12.731483],[41.961545,12.731505],[41.961525,12.731387],[41.961772,12.731306],[41.962423,12.731065]]}];
+var bounds = L.latLngBounds();
+parti.forEach(function(p) {
+  var layer;
+  if (p.tipo === 'polygon') {
+    layer = L.polygon(p.coords, {color:'#00796b',fillColor:'#26a69a',fillOpacity:0.35,weight:2.5}).addTo(map);
+  } else {
+    layer = L.polyline(p.coords, {color:'#00796b',weight:5}).addTo(map);
+  }
+  bounds.extend(layer.getBounds());
+});
+if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30]});
+
+function navigaVerso() {
+  window.open('https://www.google.com/maps/dir/?api=1&destination=41.961298,12.731922', '_blank');
+}
+</script>
+</body>
+</html>

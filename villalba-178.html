@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuovo territorio 178 — VILLALBA</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#00796b}
+#header{background:#00796b;color:white;padding:12px 16px;display:flex;align-items:center;gap:10px}
+#header h1{font-size:18px;font-weight:700;letter-spacing:1px}
+#header p{font-size:12px;opacity:0.8;margin-top:2px}
+#map{height:calc(100vh - 66px);width:100%}
+#nav-btn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#00897b;color:white;border:none;border-radius:50px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+</style>
+</head>
+<body>
+<div id="header">
+  <div>
+    <h1>🗺️ VILLALBA 178</h1>
+    <p>Nuovo territorio n. 178 — VILLALBA</p>
+  </div>
+</div>
+<div id="map"></div>
+<button id="nav-btn" onclick="navigaVerso()">🧭 Naviga verso questo territorio</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var centro = [41.975994, 12.726186];
+var map = L.map('map').setView(centro, 17);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap'
+}).addTo(map);
+
+var parti = [{"tipo":"line","coords":[[41.97225,12.723322],[41.972237,12.724235],[41.972219,12.725079],[41.972192,12.725973],[41.972177,12.726868],[41.972108,12.727054],[41.971885,12.727367],[41.971492,12.727871],[41.970987,12.728566],[41.970852,12.728882],[41.97134,12.728955],[41.971736,12.728893],[41.972018,12.728844],[41.972479,12.728838],[41.972922,12.728826],[41.973935,12.728775],[41.974242,12.728727],[41.974615,12.728684],[41.975047,12.728564],[41.9755,12.728483],[41.975737,12.728475],[41.976937,12.728885],[41.978004,12.729285],[41.978519,12.729378],[41.979049,12.729361],[41.980354,12.72918],[41.980704,12.729097],[41.980997,12.72914],[41.981336,12.729292],[41.982096,12.730068],[41.982405,12.730062],[41.982488,12.729964],[41.98259,12.729893],[41.982686,12.729759],[41.982846,12.729488],[41.983085,12.728922],[41.984808,12.725685],[41.985164,12.724894],[41.985344,12.724314],[41.985368,12.724175],[41.985204,12.724065],[41.984542,12.723727],[41.983498,12.723663],[41.983246,12.723673],[41.982728,12.723432],[41.982632,12.723308],[41.982696,12.723212],[41.982784,12.723341],[41.983278,12.72355],[41.983508,12.723558],[41.98456,12.723636],[41.985238,12.723982],[41.985372,12.724065],[41.985491,12.72326],[41.985503,12.722997],[41.985459,12.722799],[41.985041,12.722906],[41.98467,12.722949],[41.984315,12.723014],[41.984307,12.722922],[41.984997,12.722794],[41.985431,12.722681],[41.985344,12.722252],[41.985376,12.722096],[41.985539,12.721935],[41.985671,12.72193],[41.985743,12.721023]]},{"tipo":"line","coords":[[41.972153,12.723302],[41.972102,12.72478],[41.97207,12.726573],[41.972053,12.726861],[41.971968,12.727039],[41.970881,12.728457],[41.97063,12.728734],[41.970385,12.72883],[41.970233,12.728953],[41.970166,12.729041],[41.969805,12.7292],[41.969338,12.729287],[41.968769,12.729406],[41.967413,12.729675]]},{"tipo":"line","coords":[[41.967445,12.729611],[41.96746,12.728529],[41.967479,12.728166],[41.967523,12.727098],[41.967535,12.725214],[41.967515,12.723445],[41.96753,12.722886],[41.967526,12.722614],[41.967526,12.72259],[41.967477,12.722585],[41.967385,12.722599],[41.967359,12.72371],[41.967422,12.725305],[41.967363,12.725286],[41.967285,12.725302],[41.967286,12.725344],[41.967281,12.725383],[41.967422,12.725388],[41.967345,12.726056],[41.967351,12.726516]]},{"tipo":"line","coords":[[41.967376,12.726635],[41.967267,12.728438],[41.967292,12.729594]]}];
+var bounds = L.latLngBounds();
+parti.forEach(function(p) {
+  var layer;
+  if (p.tipo === 'polygon') {
+    layer = L.polygon(p.coords, {color:'#00796b',fillColor:'#26a69a',fillOpacity:0.35,weight:2.5}).addTo(map);
+  } else {
+    layer = L.polyline(p.coords, {color:'#00796b',weight:5}).addTo(map);
+  }
+  bounds.extend(layer.getBounds());
+});
+if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30]});
+
+function navigaVerso() {
+  window.open('https://www.google.com/maps/dir/?api=1&destination=41.975994,12.726186', '_blank');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuovo territorio 182 — VILLALBA</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#00796b}
+#header{background:#00796b;color:white;padding:12px 16px;display:flex;align-items:center;gap:10px}
+#header h1{font-size:18px;font-weight:700;letter-spacing:1px}
+#header p{font-size:12px;opacity:0.8;margin-top:2px}
+#map{height:calc(100vh - 66px);width:100%}
+#nav-btn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#00897b;color:white;border:none;border-radius:50px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+</style>
+</head>
+<body>
+<div id="header">
+  <div>
+    <h1>🗺️ VILLALBA 182</h1>
+    <p>Nuovo territorio n. 182 — VILLALBA</p>
+  </div>
+</div>
+<div id="map"></div>
+<button id="nav-btn" onclick="navigaVerso()">🧭 Naviga verso questo territorio</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var centro = [41.962189, 12.730713];
+var map = L.map('map').setView(centro, 17);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap'
+}).addTo(map);
+
+var parti = [{"tipo":"line","coords":[[41.959548,12.731408],[41.959768,12.731399],[41.959994,12.731394],[41.96044,12.731381],[41.960514,12.731377],[41.960592,12.731373],[41.960665,12.731361],[41.960755,12.73137],[41.960868,12.731357],[41.960981,12.731345],[41.9612,12.731323],[41.96119,12.731003],[41.961169,12.730875],[41.961151,12.730779],[41.96114,12.730651],[41.961161,12.730575],[41.961147,12.73046],[41.961112,12.730364],[41.961099,12.730321],[41.961086,12.730267],[41.961087,12.730223],[41.961098,12.730179],[41.961117,12.730161],[41.961163,12.730129],[41.96118,12.730146],[41.961178,12.73017],[41.961161,12.730188],[41.961147,12.7302],[41.961129,12.73022],[41.961117,12.730252],[41.961138,12.730316],[41.961179,12.730449],[41.961196,12.730606],[41.961176,12.730674],[41.961186,12.730729],[41.961206,12.730872],[41.961314,12.730839],[41.961333,12.730869],[41.961317,12.730896],[41.96127,12.730912],[41.961211,12.730924],[41.961219,12.73099],[41.961236,12.731151],[41.961237,12.731319],[41.961357,12.7313],[41.961489,12.731281],[41.961557,12.731267],[41.961624,12.731238],[41.961802,12.731171],[41.961981,12.731102],[41.962336,12.730975],[41.962501,12.730918],[41.962547,12.730908],[41.962839,12.730844],[41.963132,12.73078],[41.963238,12.730768],[41.963381,12.730751],[41.96363,12.730729],[41.96363,12.730632],[41.963638,12.730515],[41.963661,12.730485],[41.963712,12.730462],[41.963771,12.730464],[41.963841,12.730459],[41.963842,12.730352],[41.963842,12.730279],[41.963842,12.730194],[41.963856,12.730176],[41.963875,12.730194],[41.963874,12.73031],[41.963874,12.730463],[41.963935,12.73046],[41.963959,12.730474],[41.963977,12.730493],[41.963993,12.73056],[41.963992,12.730601],[41.963992,12.730685]]},{"tipo":"line","coords":[[41.963958,12.730706],[41.963813,12.730713],[41.963669,12.730728],[41.963661,12.730644],[41.963667,12.730553],[41.963679,12.73053],[41.96372,12.73051],[41.963936,12.730514],[41.963951,12.730523],[41.963959,12.730561],[41.963958,12.730706]]}];
+var bounds = L.latLngBounds();
+parti.forEach(function(p) {
+  var layer;
+  if (p.tipo === 'polygon') {
+    layer = L.polygon(p.coords, {color:'#00796b',fillColor:'#26a69a',fillOpacity:0.35,weight:2.5}).addTo(map);
+  } else {
+    layer = L.polyline(p.coords, {color:'#00796b',weight:5}).addTo(map);
+  }
+  bounds.extend(layer.getBounds());
+});
+if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30]});
+
+function navigaVerso() {
+  window.open('https://www.google.com/maps/dir/?api=1&destination=41.962189,12.730713', '_blank');
+}
+</script>
+</body>
+</html>

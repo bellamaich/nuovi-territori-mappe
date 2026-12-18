@@ -26,13 +26,13 @@ body{font-family:Arial,sans-serif;background:#00796b}
 <button id="nav-btn" onclick="navigaVerso()">🧭 Naviga verso questo territorio</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-var centro = [41.955482, 12.709691];
+var centro = [41.955519, 12.709837];
 var map = L.map('map').setView(centro, 17);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© OpenStreetMap'
 }).addTo(map);
 
-var parti = [{"tipo":"line","coords":[[41.95531,12.70859],[41.95542,12.7089],[41.95575,12.70968],[41.95626,12.71092]]},{"tipo":"line","coords":[[41.95619,12.7109],[41.95593,12.71023],[41.95577,12.70987],[41.9556,12.70943],[41.95536,12.70889],[41.95442,12.70956],[41.95429,12.70963]]}];
+var parti = [{"tipo":"line","coords":[[41.9556,12.70928],[41.955762,12.709676],[41.956277,12.710916]]},{"tipo":"line","coords":[[41.956191,12.710896],[41.955925,12.710226],[41.955774,12.709869],[41.955597,12.709433],[41.955358,12.708885],[41.954418,12.709559],[41.954289,12.70963]]}];
 var bounds = L.latLngBounds();
 parti.forEach(function(p) {
   var layer;
@@ -46,7 +46,7 @@ parti.forEach(function(p) {
 if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30]});
 
 function navigaVerso() {
-  window.open('https://www.google.com/maps/dir/?api=1&destination=41.955482,12.709691', '_blank');
+  window.open('https://www.google.com/maps/dir/?api=1&destination=41.955519,12.709837', '_blank');
 }
 </script>
 </body>

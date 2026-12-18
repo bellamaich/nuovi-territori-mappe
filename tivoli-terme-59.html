@@ -26,13 +26,13 @@ body{font-family:Arial,sans-serif;background:#00796b}
 <button id="nav-btn" onclick="navigaVerso()">🧭 Naviga verso questo territorio</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-var centro = [41.953736, 12.720254];
+var centro = [41.953735, 12.720254];
 var map = L.map('map').setView(centro, 17);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© OpenStreetMap'
 }).addTo(map);
 
-var parti = [{"tipo":"polygon","coords":[[41.95368,12.71893],[41.95348,12.72134],[41.9539,12.72137],[41.95412,12.72139],[41.95474,12.72151],[41.95429,12.71934],[41.95416,12.71889],[41.95397,12.71896],[41.95368,12.71893]]},{"tipo":"polygon","coords":[[41.95352,12.72014],[41.95293,12.72004],[41.95288,12.72126],[41.95343,12.72132],[41.95352,12.72014]]}];
+var parti = [{"tipo":"polygon","coords":[[41.953677,12.718927],[41.953477,12.721335],[41.953898,12.721371],[41.954124,12.721395],[41.95474,12.721505],[41.954288,12.719344],[41.954155,12.718891],[41.953969,12.718957],[41.953677,12.718927]]},{"tipo":"polygon","coords":[[41.953524,12.720143],[41.95293,12.720036],[41.952877,12.721258],[41.953427,12.721323],[41.953524,12.720143]]}];
 var bounds = L.latLngBounds();
 parti.forEach(function(p) {
   var layer;
@@ -46,7 +46,7 @@ parti.forEach(function(p) {
 if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30]});
 
 function navigaVerso() {
-  window.open('https://www.google.com/maps/dir/?api=1&destination=41.953736,12.720254', '_blank');
+  window.open('https://www.google.com/maps/dir/?api=1&destination=41.953735,12.720254', '_blank');
 }
 </script>
 </body>

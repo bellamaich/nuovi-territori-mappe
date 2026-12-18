@@ -26,13 +26,13 @@ body{font-family:Arial,sans-serif;background:#00796b}
 <button id="nav-btn" onclick="navigaVerso()">🧭 Naviga verso questo territorio</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-var centro = [41.938318, 12.702860];
+var centro = [41.938317, 12.702860];
 var map = L.map('map').setView(centro, 17);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© OpenStreetMap'
 }).addTo(map);
 
-var parti = [{"tipo":"line","coords":[[41.93165,12.71311],[41.93192,12.71271],[41.93412,12.71082],[41.93639,12.7088],[41.93702,12.70719],[41.93735,12.70637],[41.93762,12.70565],[41.93791,12.70391],[41.9385,12.70254],[41.93882,12.70187],[41.93918,12.70123],[41.9393,12.70111],[41.9395,12.70107],[41.9396,12.70104],[41.93969,12.70098],[41.93992,12.70041],[41.94005,12.70011],[41.94017,12.69979],[41.94029,12.69892],[41.94042,12.69806],[41.94054,12.69728],[41.94065,12.69652],[41.9407,12.6963]]}];
+var parti = [{"tipo":"line","coords":[[41.931647,12.713111],[41.931922,12.712714],[41.934117,12.710818],[41.936388,12.708803],[41.937024,12.707189],[41.937354,12.706365],[41.937617,12.705654],[41.93791,12.703914],[41.938504,12.702539],[41.938818,12.701869],[41.939175,12.701234],[41.939299,12.701111],[41.939495,12.701065],[41.939596,12.701037],[41.93969,12.700977],[41.939924,12.700411],[41.940047,12.700114],[41.940165,12.699786],[41.94029,12.698923],[41.940419,12.698055],[41.940541,12.697281],[41.940653,12.696521],[41.940703,12.696297]]}];
 var bounds = L.latLngBounds();
 parti.forEach(function(p) {
   var layer;
@@ -46,7 +46,7 @@ parti.forEach(function(p) {
 if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30]});
 
 function navigaVerso() {
-  window.open('https://www.google.com/maps/dir/?api=1&destination=41.938318,12.702860', '_blank');
+  window.open('https://www.google.com/maps/dir/?api=1&destination=41.938317,12.702860', '_blank');
 }
 </script>
 </body>

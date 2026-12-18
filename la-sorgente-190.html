@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuovo territorio 190 — LA SORGENTE</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#00796b}
+#header{background:#00796b;color:white;padding:12px 16px;display:flex;align-items:center;gap:10px}
+#header h1{font-size:18px;font-weight:700;letter-spacing:1px}
+#header p{font-size:12px;opacity:0.8;margin-top:2px}
+#map{height:calc(100vh - 66px);width:100%}
+#nav-btn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#00897b;color:white;border:none;border-radius:50px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+</style>
+</head>
+<body>
+<div id="header">
+  <div>
+    <h1>🗺️ LA SORGENTE 190</h1>
+    <p>Nuovo territorio n. 190 — LA SORGENTE</p>
+  </div>
+</div>
+<div id="map"></div>
+<button id="nav-btn" onclick="navigaVerso()">🧭 Naviga verso questo territorio</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var centro = [41.964523, 12.712633];
+var map = L.map('map').setView(centro, 17);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap'
+}).addTo(map);
+
+var parti = [{"tipo":"polygon","coords":[[41.964635,12.711732],[41.963835,12.712287],[41.964137,12.713623],[41.964382,12.713712],[41.965198,12.713017],[41.964635,12.711732]]},{"tipo":"polygon","coords":[[41.964212,12.712526],[41.964033,12.71266],[41.964246,12.713175],[41.96444,12.712988],[41.964212,12.712526]]},{"tipo":"polygon","coords":[[41.964813,12.712373],[41.964699,12.712161],[41.964497,12.712086],[41.964322,12.712135],[41.964182,12.712247],[41.964138,12.712322],[41.964332,12.71255],[41.964473,12.712489],[41.964615,12.712577],[41.964813,12.712373]]},{"tipo":"polygon","coords":[[41.964898,12.712674],[41.964773,12.712582],[41.964699,12.712588],[41.964657,12.71265],[41.964541,12.712961],[41.964547,12.713079],[41.964707,12.713199],[41.964731,12.713181],[41.96491,12.71273],[41.964898,12.712674]]}];
+var bounds = L.latLngBounds();
+parti.forEach(function(p) {
+  var layer;
+  if (p.tipo === 'polygon') {
+    layer = L.polygon(p.coords, {color:'#00796b',fillColor:'#26a69a',fillOpacity:0.35,weight:2.5}).addTo(map);
+  } else {
+    layer = L.polyline(p.coords, {color:'#00796b',weight:5}).addTo(map);
+  }
+  bounds.extend(layer.getBounds());
+});
+if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30]});
+
+function navigaVerso() {
+  window.open('https://www.google.com/maps/dir/?api=1&destination=41.964523,12.712633', '_blank');
+}
+</script>
+</body>
+</html>

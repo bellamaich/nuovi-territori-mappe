@@ -28,9 +28,23 @@ body{font-family:Arial,sans-serif;background:#00796b}
 <script>
 var centro = [41.961298, 12.731922];
 var map = L.map('map').setView(centro, 17);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap'
+var stradale = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap',
+  maxZoom: 19
 }).addTo(map);
+var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Immagini © Esri',
+  maxZoom: 19
+});
+var nomiLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 19
+});
+var satNomi = L.layerGroup([satellite, nomiLayer]);
+L.control.layers({
+  'Stradale': stradale,
+  'Satellite': satellite,
+  'Satellite + nomi': satNomi
+}, null, {position: 'topright', collapsed: true}).addTo(map);
 
 var parti = [{"tipo":"line","coords":[[41.959155,12.731569],[41.959774,12.731515],[41.960616,12.731494],[41.961477,12.731403],[41.961493,12.731515],[41.961326,12.731623],[41.961178,12.731794],[41.96101,12.732073],[41.960903,12.732331],[41.960795,12.732395],[41.960711,12.732422],[41.960588,12.732417],[41.960516,12.732384],[41.960408,12.732272],[41.960364,12.732309],[41.960516,12.732449],[41.960731,12.732497],[41.960899,12.732411],[41.960958,12.73261],[41.96127,12.732932],[41.961298,12.732878],[41.960998,12.732567],[41.960963,12.73247],[41.960947,12.732358],[41.961046,12.732095],[41.96125,12.731794],[41.961377,12.731644],[41.961517,12.73158],[41.961605,12.731537],[41.961748,12.731521],[41.961916,12.731553],[41.962087,12.731623],[41.962211,12.731719],[41.962319,12.731827],[41.962526,12.731923],[41.962522,12.731837],[41.962347,12.731773],[41.962191,12.731644],[41.962012,12.731521],[41.961868,12.731473],[41.961692,12.731483],[41.961545,12.731505],[41.961525,12.731387],[41.961772,12.731306],[41.962423,12.731065]]}];
 var bounds = L.latLngBounds();

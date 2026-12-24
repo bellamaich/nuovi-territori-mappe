@@ -28,9 +28,23 @@ body{font-family:Arial,sans-serif;background:#00796b}
 <script>
 var centro = [41.951279, 12.696726];
 var map = L.map('map').setView(centro, 17);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap'
+var stradale = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap',
+  maxZoom: 19
 }).addTo(map);
+var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Immagini © Esri',
+  maxZoom: 19
+});
+var nomiLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 19
+});
+var satNomi = L.layerGroup([satellite, nomiLayer]);
+L.control.layers({
+  'Stradale': stradale,
+  'Satellite': satellite,
+  'Satellite + nomi': satNomi
+}, null, {position: 'topright', collapsed: true}).addTo(map);
 
 var parti = [{"tipo":"polygon","coords":[[41.950774,12.696322],[41.95086,12.697301],[41.951333,12.697215],[41.951622,12.69721],[41.951724,12.697178],[41.951782,12.697113],[41.951867,12.696952],[41.951951,12.696842],[41.952017,12.696692],[41.952085,12.696464],[41.952105,12.696357],[41.952113,12.696217],[41.951004,12.69633],[41.95105,12.696797],[41.951064,12.696917],[41.951018,12.696931],[41.950966,12.696359],[41.950936,12.696319],[41.950886,12.696317],[41.950774,12.696322]]},{"tipo":"polygon","coords":[[41.951295,12.696325],[41.951065,12.696365],[41.951115,12.696966],[41.951331,12.696906],[41.951295,12.696325]]},{"tipo":"polygon","coords":[[41.950977,12.696615],[41.950824,12.696637],[41.950878,12.69721],[41.951135,12.697149],[41.951115,12.696966],[41.950998,12.696986],[41.950977,12.696615]]}];
 var bounds = L.latLngBounds();

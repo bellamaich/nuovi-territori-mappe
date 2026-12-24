@@ -28,9 +28,23 @@ body{font-family:Arial,sans-serif;background:#00796b}
 <script>
 var centro = [41.950259, 12.698042];
 var map = L.map('map').setView(centro, 17);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap'
+var stradale = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap',
+  maxZoom: 19
 }).addTo(map);
+var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Immagini © Esri',
+  maxZoom: 19
+});
+var nomiLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 19
+});
+var satNomi = L.layerGroup([satellite, nomiLayer]);
+L.control.layers({
+  'Stradale': stradale,
+  'Satellite': satellite,
+  'Satellite + nomi': satNomi
+}, null, {position: 'topright', collapsed: true}).addTo(map);
 
 var parti = [{"tipo":"polygon","coords":[[41.946908,12.694781],[41.947426,12.697553],[41.948495,12.703105],[41.950873,12.701861],[41.952544,12.700997],[41.952014,12.69942],[41.951963,12.698875],[41.951964,12.698341],[41.951906,12.697912],[41.951749,12.697446],[41.951575,12.69729],[41.950464,12.697437],[41.950603,12.698722],[41.950697,12.698724],[41.95078,12.698759],[41.95083,12.69886],[41.950857,12.699379],[41.95093,12.700021],[41.950905,12.70011],[41.950853,12.700104],[41.950877,12.700014],[41.950857,12.699796],[41.95082,12.699471],[41.950786,12.698945],[41.950756,12.698823],[41.950694,12.698798],[41.950566,12.698776],[41.95042,12.69744],[41.950113,12.69748],[41.948894,12.697645],[41.948882,12.697553],[41.950409,12.697365],[41.950365,12.696831],[41.95031,12.696798],[41.950263,12.696705],[41.949822,12.696762],[41.949831,12.697047],[41.949439,12.697099],[41.949464,12.697419],[41.946908,12.694781]]},{"tipo":"polygon","coords":[[41.950312,12.696744],[41.950072,12.696781],[41.950132,12.697358],[41.95038,12.697315],[41.950312,12.696744]]},{"tipo":"polygon","coords":[[41.950007,12.697028],[41.949869,12.697055],[41.949897,12.697377],[41.950045,12.697344],[41.950007,12.697028]]},{"tipo":"polygon","coords":[[41.949771,12.697141],[41.949522,12.697186],[41.949536,12.697428],[41.949797,12.697385],[41.949771,12.697141]]}];
 var bounds = L.latLngBounds();

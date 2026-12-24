@@ -28,9 +28,23 @@ body{font-family:Arial,sans-serif;background:#00796b}
 <script>
 var centro = [41.956906, 12.738104];
 var map = L.map('map').setView(centro, 17);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap'
+var stradale = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap',
+  maxZoom: 19
 }).addTo(map);
+var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Immagini © Esri',
+  maxZoom: 19
+});
+var nomiLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 19
+});
+var satNomi = L.layerGroup([satellite, nomiLayer]);
+L.control.layers({
+  'Stradale': stradale,
+  'Satellite': satellite,
+  'Satellite + nomi': satNomi
+}, null, {position: 'topright', collapsed: true}).addTo(map);
 
 var parti = [{"tipo":"line","coords":[[41.956469,12.736758],[41.95625,12.736816]]},{"tipo":"line","coords":[[41.956203,12.736829],[41.955874,12.736906],[41.955858,12.736939],[41.955867,12.73697],[41.956487,12.736813],[41.956611,12.737148],[41.956681,12.737393],[41.956784,12.737853],[41.956862,12.738406],[41.956665,12.738329],[41.956645,12.738354],[41.956668,12.738385],[41.956824,12.738447],[41.956891,12.738474],[41.957008,12.738477],[41.957291,12.738369],[41.957332,12.738557],[41.957381,12.738601],[41.957604,12.738481],[41.957591,12.738438],[41.957499,12.73848],[41.957382,12.738542],[41.957358,12.73849],[41.957322,12.738322],[41.9573,12.737993],[41.958216,12.737791],[41.958315,12.738235],[41.958192,12.738291],[41.958125,12.738355],[41.957817,12.738819],[41.957703,12.738959],[41.957622,12.739001],[41.95748,12.739027],[41.957198,12.739056],[41.95698,12.739074],[41.956856,12.739014],[41.956778,12.738939],[41.956404,12.738386],[41.955986,12.73776],[41.955855,12.737627],[41.955719,12.737573],[41.955559,12.737559],[41.955267,12.737649]]}];
 var bounds = L.latLngBounds();

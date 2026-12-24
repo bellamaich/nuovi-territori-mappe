@@ -36,17 +36,9 @@ var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/service
   attribution: 'Immagini © Esri',
   maxZoom: 19
 });
-var nomiLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd',
-  attribution: '© OpenStreetMap, © CARTO',
-  maxZoom: 19,
-  zIndex: 10
-});
-var satNomi = L.layerGroup([satellite, nomiLayer]);
 L.control.layers({
   'Stradale': stradale,
-  'Satellite': satellite,
-  'Satellite + nomi': satNomi
+  'Satellite': satellite
 }, null, {position: 'topright', collapsed: true}).addTo(map);
 
 var parti = [{"tipo":"polygon","coords":[[41.954413,12.724477],[41.954309,12.724462],[41.954237,12.724433],[41.954181,12.724375],[41.954101,12.724434],[41.954024,12.724507],[41.953981,12.724509],[41.953947,12.724453],[41.953958,12.724385],[41.954036,12.724297],[41.954113,12.72426],[41.954178,12.724291],[41.954257,12.724383],[41.954345,12.724411],[41.954425,12.724416],[41.954456,12.723913],[41.954436,12.723872],[41.95377,12.723793],[41.953729,12.724766],[41.954408,12.724627],[41.954413,12.724477]]},{"tipo":"line","coords":[[41.953083,12.723713],[41.953726,12.723786],[41.953685,12.724691]]}];
